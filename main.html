@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Brain-Psyche Model</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gauge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .gauge-container {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+        .gauge-label {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        .gauge {
+            width: 100%;
+            height: 20px;
+            background: #444;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .gauge-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ffaa44, #44ff44);
+            transition: width 0.3s ease;
+        }
+        .gauge-value {
+            font-size: 12px;
+            color: #aaa;
+        }
+        .slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+        .energy-display {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .energy-bar {
+            width: 100%;
+            height: 30px;
+            background: #444;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4444ff, #44aaff, #44ffff);
+            transition: width 0.3s ease;
+        }
+        .reset-btn {
+            background: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .reset-btn:hover {
+            background: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Human Brain-Psyche Model</h1>
+        <p>Interactive model with energy constraints - total energy is limited and distributed across systems.</p>
+        
+        <div class="energy-display">
+            <h3>Total Energy Allocation</h3>
+            <div class="energy-bar">
+                <div class="energy-fill" id="energyFill"></div>
+            </div>
+            <div id="energyText">Energy Used: 0/100</div>
+            <button class="reset-btn" onclick="resetAll()">Reset All</button>
+            <button class="reset-btn" onclick="randomize()">Randomize</button>
+        </div>
+
+        <div class="gauge-grid">
+            <div class="gauge-container">
+                <div class="gauge-label">Intellectual Ability</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="intellectual-fill"></div>
+                </div>
+                <input type="range" class="slider" id="intellectual" min="0" max="100" value="20">
+                <div class="gauge-value" id="intellectual-value">20</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Emotional Ability</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="emotional-fill"></div>
+                </div>
+                <input type="range" class="slider" id="emotional" min="0" max="100" value="20">
+                <div class="gauge-value" id="emotional-value">20</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Communication Ability</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="communication-fill"></div>
+                </div>
+                <input type="range" class="slider" id="communication" min="0" max="100" value="15">
+                <div class="gauge-value" id="communication-value">15</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Sensory Processing (Visual/Audial/Kinesthetic)</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="sensory-fill"></div>
+                </div>
+                <input type="range" class="slider" id="sensory" min="0" max="100" value="15">
+                <div class="gauge-value" id="sensory-value">15</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Digestive System</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="digestive-fill"></div>
+                </div>
+                <input type="range" class="slider" id="digestive" min="0" max="100" value="10">
+                <div class="gauge-value" id="digestive-value">10</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Physical Ability</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="physical-fill"></div>
+                </div>
+                <input type="range" class="slider" id="physical" min="0" max="100" value="15">
+                <div class="gauge-value" id="physical-value">15</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Immune System</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="immune-fill"></div>
+                </div>
+                <input type="range" class="slider" id="immune" min="0" max="100" value="12">
+                <div class="gauge-value" id="immune-value">12</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Frontal Lobe Functions</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="frontal-fill"></div>
+                </div>
+                <input type="range" class="slider" id="frontal" min="0" max="100" value="18">
+                <div class="gauge-value" id="frontal-value">18</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Memory Systems</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="memory-fill"></div>
+                </div>
+                <input type="range" class="slider" id="memory" min="0" max="100" value="12">
+                <div class="gauge-value" id="memory-value">12</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Motor Control</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="motor-fill"></div>
+                </div>
+                <input type="range" class="slider" id="motor" min="0" max="100" value="10">
+                <div class="gauge-value" id="motor-value">10</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Stress Response</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="stress-fill"></div>
+                </div>
+                <input type="range" class="slider" id="stress" min="0" max="100" value="8">
+                <div class="gauge-value" id="stress-value">8</div>
+            </div>
+
+            <div class="gauge-container">
+                <div class="gauge-label">Sleep/Recovery Systems</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="sleep-fill"></div>
+                </div>
+                <input type="range" class="slider" id="sleep" min="0" max="100" value="10">
+                <div class="gauge-value" id="sleep-value">10</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const systems = [
+            'intellectual', 'emotional', 'communication', 'sensory', 
+            'digestive', 'physical', 'immune', 'frontal', 
+            'memory', 'motor', 'stress', 'sleep'
+        ];
+
+        const maxTotalEnergy = 200;
+        let isUpdating = false;
+
+        function updateGauge(systemId, value) {
+            const fill = document.getElementById(systemId + '-fill');
+            const valueDisplay = document.getElementById(systemId + '-value');
+            
+            fill.style.width = value + '%';
+            valueDisplay.textContent = value;
+        }
+
+        function calculateTotalEnergy() {
+            let total = 0;
+            systems.forEach(system => {
+                const slider = document.getElementById(system);
+                total += parseInt(slider.value);
+            });
+            return total;
+        }
+
+        function updateEnergyDisplay() {
+            const total = calculateTotalEnergy();
+            const energyFill = document.getElementById('energyFill');
+            const energyText = document.getElementById('energyText');
+            
+            const percentage = (total / maxTotalEnergy) * 100;
+            energyFill.style.width = Math.min(percentage, 100) + '%';
+            energyText.textContent = `Energy Used: ${total}/${maxTotalEnergy}`;
+            
+            if (total > maxTotalEnergy) {
+                energyText.style.color = '#ff4444';
+            } else {
+                energyText.style.color = '#44ff44';
+            }
+        }
+
+        function redistributeEnergy(changedSystem, newValue) {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const currentTotal = calculateTotalEnergy();
+            
+            if (currentTotal > maxTotalEnergy) {
+                const excess = currentTotal - maxTotalEnergy;
+                const otherSystems = systems.filter(s => s !== changedSystem);
+                
+                let totalOtherValues = 0;
+                otherSystems.forEach(system => {
+                    totalOtherValues += parseInt(document.getElementById(system).value);
+                });
+                
+                if (totalOtherValues > 0) {
+                    otherSystems.forEach(system => {
+                        const slider = document.getElementById(system);
+                        const currentValue = parseInt(slider.value);
+                        const proportion = currentValue / totalOtherValues;
+                        const reduction = Math.floor(excess * proportion);
+                        const newVal = Math.max(0, currentValue - reduction);
+                        
+                        slider.value = newVal;
+                        updateGauge(system, newVal);
+                    });
+                }
+            }
+            
+            isUpdating = false;
+            updateEnergyDisplay();
+        }
+
+        function setupSliders() {
+            systems.forEach(system => {
+                const slider = document.getElementById(system);
+                const initialValue = parseInt(slider.value);
+                updateGauge(system, initialValue);
+                
+                slider.addEventListener('input', function() {
+                    const value = parseInt(this.value);
+                    updateGauge(system, value);
+                    redistributeEnergy(system, value);
+                });
+            });
+            updateEnergyDisplay();
+        }
+
+        function resetAll() {
+            const baseValue = Math.floor(maxTotalEnergy / systems.length);
+            systems.forEach(system => {
+                const slider = document.getElementById(system);
+                slider.value = baseValue;
+                updateGauge(system, baseValue);
+            });
+            updateEnergyDisplay();
+        }
+
+        function randomize() {
+            let remaining = maxTotalEnergy;
+            const values = [];
+            
+            for (let i = 0; i < systems.length - 1; i++) {
+                const maxForThis = Math.min(remaining, 50);
+                const value = Math.floor(Math.random() * maxForThis);
+                values.push(value);
+                remaining -= value;
+            }
+            values.push(remaining);
+            
+            systems.forEach((system, index) => {
+                const slider = document.getElementById(system);
+                slider.value = values[index];
+                updateGauge(system, values[index]);
+            });
+            updateEnergyDisplay();
+        }
+
+        setupSliders();
+    </script>
+</body>
+</html>
